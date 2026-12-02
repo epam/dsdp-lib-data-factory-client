@@ -18,8 +18,8 @@ package com.epam.digital.data.platform.datafactory.excerpt.client;
 
 import com.epam.digital.data.platform.datafactory.feign.config.DataFactoryFeignDecoderConfiguration;
 import com.epam.digital.data.platform.datafactory.feign.model.response.ConnectorResponse;
+import java.util.Map;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -43,7 +43,7 @@ public interface ExcerptFeignClient {
    * @see ConnectorResponse
    */
   @GetMapping(path = "/{id}/status", produces = MediaType.APPLICATION_JSON_VALUE)
-  ConnectorResponse performGet(@PathVariable("id") String id, @RequestHeader HttpHeaders headers);
+  ConnectorResponse performGet(@PathVariable("id") String id, @RequestHeader Map<String, String> headers);
 
   /**
    * Perform POST operation for excerpt creating
@@ -54,5 +54,5 @@ public interface ExcerptFeignClient {
    * @see ConnectorResponse
    */
   @PostMapping(produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
-  ConnectorResponse performPost(@RequestBody String body, @RequestHeader HttpHeaders headers);
+  ConnectorResponse performPost(@RequestBody String body, @RequestHeader Map<String, String> headers);
 }

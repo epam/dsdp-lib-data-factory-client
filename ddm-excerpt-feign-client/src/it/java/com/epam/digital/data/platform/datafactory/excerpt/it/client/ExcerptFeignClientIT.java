@@ -23,13 +23,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import com.epam.digital.data.platform.datafactory.excerpt.client.ExcerptFeignClient;
 import com.epam.digital.data.platform.datafactory.excerpt.it.builder.StubRequest;
 import com.epam.digital.data.platform.starter.errorhandling.exception.SystemException;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpHeaders;
+
 import org.springframework.http.HttpMethod;
 
 class ExcerptFeignClientIT extends BaseIT {
@@ -37,15 +38,15 @@ class ExcerptFeignClientIT extends BaseIT {
   @Autowired
   private ExcerptFeignClient excerptFeignClient;
   @Autowired
-  private ObjectMapper objectMapper;
+  private JsonMapper jsonMapper;
 
   @Test
   void shouldPerformGet() {
     var id = "testId";
     var expectedBody = "{\"status\": \"IN_PROGRESS\"}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockExcerptFeignClient(
         StubRequest.builder()
@@ -68,9 +69,9 @@ class ExcerptFeignClientIT extends BaseIT {
     var requestBody =
         "{\"recordId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"requiresSystemSignature\": true}";
     var responseBody = "{\"excerptIdentifier\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\"}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockExcerptFeignClient(
         StubRequest.builder()
@@ -93,9 +94,9 @@ class ExcerptFeignClientIT extends BaseIT {
   @Test
   void shouldThrowSystemExceptionWhenPerformPost() {
     var requestBody = "{\"recordId\":}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockExcerptFeignClient(
         StubRequest.builder()

@@ -22,7 +22,6 @@ import java.util.Map;
 import lombok.Builder;
 import lombok.Builder.Default;
 import lombok.Getter;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 
 @Builder
@@ -34,7 +33,7 @@ public class StubRequest {
   @Default
   private final Map<String, String> queryParams = Map.of();
   @Default
-  private final HttpHeaders requestHeaders = HttpHeaders.EMPTY;
+  private final Map<String, String> requestHeaders = Map.of();
   private final ContentPattern<String> requestBody;
   private final int status;
   private final String responseBody;

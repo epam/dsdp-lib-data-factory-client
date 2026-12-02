@@ -29,8 +29,7 @@ import com.epam.digital.data.platform.starter.errorhandling.dto.ValidationErrorD
 import com.epam.digital.data.platform.starter.errorhandling.exception.SystemException;
 import com.epam.digital.data.platform.starter.errorhandling.exception.UnauthorizedException;
 import com.epam.digital.data.platform.starter.errorhandling.exception.ValidationException;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import feign.Request;
 import feign.RequestTemplate;
 import feign.Response;
@@ -52,14 +51,14 @@ class DataFactoryErrorDecoderTest {
 
   private DataFactoryErrorDecoder errorDecoder;
 
-  private final ObjectMapper objectMapper = new ObjectMapper();
+  private final JsonMapper jsonMapper = JsonMapper.builder().build();
 
   @Mock
   private ErrorDecoder errorDecoderChain;
 
   @BeforeEach
   void beforeEach() {
-    errorDecoder = new DataFactoryErrorDecoder(objectMapper, errorDecoderChain);
+    errorDecoder = new DataFactoryErrorDecoder(jsonMapper, errorDecoderChain);
   }
 
   @Test
@@ -72,8 +71,8 @@ class DataFactoryErrorDecoderTest {
   }
 
   @Test
-  void expectSystemExceptionLocalizedIfJwtExpired() throws JsonProcessingException {
-    var responseBodyStr = objectMapper
+  void expectSystemExceptionLocalizedIfJwtExpired() {
+    var responseBodyStr = jsonMapper
         .writeValueAsBytes(SystemErrorDto.builder().code(JWT_EXPIRED.name()).build());
     var response = mockResponse(HttpStatus.OK, responseBodyStr);
 
@@ -84,9 +83,9 @@ class DataFactoryErrorDecoderTest {
   }
 
   @Test
-  void expectValidationExceptionLocalizedIfUnprocessable() throws JsonProcessingException {
+  void expectValidationExceptionLocalizedIfUnprocessable() {
     var responseBodyStr =
-        objectMapper.writeValueAsBytes(
+        jsonMapper.writeValueAsBytes(
             ValidationErrorDto.builder()
                 .code(VALIDATION_ERROR.name())
                 .details(
@@ -121,8 +120,8 @@ class DataFactoryErrorDecoderTest {
   }
 
   @Test
-  void expectConstraintViolationExceptionLocalizedIfConflict() throws JsonProcessingException {
-    var responseBodyStr = objectMapper
+  void expectConstraintViolationExceptionLocalizedIfConflict() {
+    var responseBodyStr = jsonMapper
         .writeValueAsBytes(SystemErrorDto.builder().code(CONSTRAINT_VIOLATION.name()).build());
     var response = mockResponse(HttpStatus.CONFLICT, responseBodyStr);
 
@@ -135,7 +134,7 @@ class DataFactoryErrorDecoderTest {
   }
 
   @Test
-  void expectUnauthorizedExceptionFromResponseWithStringBody() throws JsonProcessingException {
+  void expectUnauthorizedExceptionFromResponseWithStringBody() {
     var responseBodyStr = "Jwt is expired";
     var response = mockResponse(HttpStatus.UNAUTHORIZED,
         responseBodyStr.getBytes(StandardCharsets.UTF_8));
@@ -149,8 +148,8 @@ class DataFactoryErrorDecoderTest {
   }
 
   @Test
-  void expectUnauthorizedExceptionFromResponseWithJsonBody() throws JsonProcessingException {
-    var responseBodyStr = objectMapper
+  void expectUnauthorizedExceptionFromResponseWithJsonBody() {
+    var responseBodyStr = jsonMapper
         .writeValueAsBytes(SystemErrorDto.builder().code(HttpStatus.UNAUTHORIZED.name()).build());
     var response = mockResponse(HttpStatus.UNAUTHORIZED, responseBodyStr);
 

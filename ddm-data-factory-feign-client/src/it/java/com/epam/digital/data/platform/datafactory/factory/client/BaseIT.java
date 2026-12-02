@@ -18,7 +18,6 @@ package com.epam.digital.data.platform.datafactory.factory.client;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
-import static com.github.tomakehurst.wiremock.client.WireMock.stubFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 
 import com.epam.digital.data.platform.datafactory.factory.builder.StubRequest;
@@ -69,8 +68,7 @@ public abstract class BaseIT {
     stubRequest.getQueryParams()
         .forEach((param, value) -> mappingBuilder.withQueryParam(param, equalTo(value)));
     stubRequest.getRequestHeaders().forEach(
-        (header, values) -> values
-            .forEach(value -> mappingBuilder.withHeader(header, equalTo(value))));
+        (header, value) -> mappingBuilder.withHeader(header, equalTo(value)));
     if (Objects.nonNull(stubRequest.getRequestBody())) {
       mappingBuilder.withRequestBody(stubRequest.getRequestBody());
     }
@@ -82,7 +80,7 @@ public abstract class BaseIT {
       response.withBody(stubRequest.getResponseBody());
     }
 
-    mockServer.addStubMapping(stubFor(mappingBuilder.willReturn(response)));
+    mockServer.stubFor(mappingBuilder.willReturn(response));
   }
 
   private void mockExceptionRequest(WireMockServer mockServer, StubRequest stubRequest) {
@@ -91,7 +89,7 @@ public abstract class BaseIT {
 
     var response = aResponse().withStatus(stubRequest.getStatus()).withBody(stubRequest.getResponseBody());
 
-    mockServer.addStubMapping(stubFor(mappingBuilder.willReturn(response)));
+    mockServer.stubFor(mappingBuilder.willReturn(response));
   }
 
   private Function<UrlPattern, MappingBuilder> getMappingBuilderMethod(HttpMethod method) {

@@ -25,11 +25,11 @@ import com.epam.digital.data.platform.datafactory.factory.builder.StubRequest;
 import com.epam.digital.data.platform.starter.errorhandling.exception.ConstraintViolationException;
 import com.epam.digital.data.platform.starter.errorhandling.exception.SystemException;
 import com.epam.digital.data.platform.starter.errorhandling.exception.ValidationException;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 
 class DataFactoryFeignClientIT extends BaseIT {
@@ -42,9 +42,9 @@ class DataFactoryFeignClientIT extends BaseIT {
     var resource = "testResource";
     var id = "testId";
     var expectedBody = "{\"testGet\": \"dataToRead\"}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockDataFactoryFeignClient(StubRequest.builder()
         .path(String.format("/%s/%s", resource, id))
@@ -65,9 +65,9 @@ class DataFactoryFeignClientIT extends BaseIT {
   void shouldPerformPost() {
     var resource = "testResource";
     var expectedBody = "{\"testPost\": \"dataToCreate\"}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockDataFactoryFeignClient(StubRequest.builder()
         .path(String.format("/%s", resource))
@@ -90,9 +90,9 @@ class DataFactoryFeignClientIT extends BaseIT {
     var resource = "testResource";
     var id = "testId";
     var expectedBody = "{\"testPut\": \"dataToUpdate\"}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockDataFactoryFeignClient(StubRequest.builder()
         .path(String.format("/%s/%s", resource, id))
@@ -114,9 +114,9 @@ class DataFactoryFeignClientIT extends BaseIT {
     var resource = "testResource";
     var id = "testId";
     var expectedBody = "{\"testPatch\": \"dataToUpdate\"}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockDataFactoryFeignClient(StubRequest.builder()
         .path(String.format("/partial/%s/%s", resource, id))
@@ -138,9 +138,9 @@ class DataFactoryFeignClientIT extends BaseIT {
   void shouldPerformDelete() {
     var resource = "testResource";
     var id = "testId";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockDataFactoryFeignClient(StubRequest.builder()
         .path(String.format("/%s/%s", resource, id))
@@ -161,9 +161,9 @@ class DataFactoryFeignClientIT extends BaseIT {
   void shouldPerformSearch() {
     var resource = "testResource";
     var expectedBody = "[{\"testGet\": \"dataToSearch\"}]";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
     Map<String, Object> queryParams = Map.of("id", "testId", "name", "testName");
 
     mockDataFactoryFeignClient(StubRequest.builder()
@@ -188,9 +188,9 @@ class DataFactoryFeignClientIT extends BaseIT {
     var resource = "testResource";
     var id = "testId";
     var expectedBody = "{\"code\": \"NOT_FOUND\"}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockExceptionDataFactoryFeignClient(StubRequest.builder()
         .path(String.format("/%s/%s", resource, id))
@@ -214,9 +214,9 @@ class DataFactoryFeignClientIT extends BaseIT {
     var resource = "testResource";
     var id = "testId";
     var expectedBody = "{\"code\": \"UNPROCESSABLE_ENTITY\", \"details\": {\"errors\": [{\"message\": \"msg\", \"field\": \"fld\", \"value\": \"val\"}]}}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockExceptionDataFactoryFeignClient(StubRequest.builder()
         .path(String.format("/%s/%s", resource, id))
@@ -242,9 +242,9 @@ class DataFactoryFeignClientIT extends BaseIT {
     var resource = "testResource";
     var id = "testId";
     var expectedBody = "{\"code\": \"RUNTIME_ERROR\"}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockExceptionDataFactoryFeignClient(StubRequest.builder()
         .path(String.format("/%s/%s", resource, id))
@@ -268,9 +268,9 @@ class DataFactoryFeignClientIT extends BaseIT {
     var resource = "testResource";
     var id = "testId";
     var expectedBody = "{\"code\": \"SERVICE_UNAVAILABLE\"}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockExceptionDataFactoryFeignClient(StubRequest.builder()
         .path(String.format("/%s/%s", resource, id))
@@ -294,9 +294,9 @@ class DataFactoryFeignClientIT extends BaseIT {
     var resource = "testResource";
     var uploadType = "list";
     var expectedBody = "\"entities\":[{\"data\":\"test data\",\"description\":\"some description\"}]";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockDataFactoryFeignClient(StubRequest.builder()
         .path(String.format("/%s/%s", resource, uploadType))
@@ -320,9 +320,9 @@ class DataFactoryFeignClientIT extends BaseIT {
     var resource = "testResource";
     var id = "testId";
     var expectedBody = "{\"code\": \"CONSTRAINT_VIOLATION\"}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockExceptionDataFactoryFeignClient(StubRequest.builder()
         .path(String.format("/%s/%s", resource, id))

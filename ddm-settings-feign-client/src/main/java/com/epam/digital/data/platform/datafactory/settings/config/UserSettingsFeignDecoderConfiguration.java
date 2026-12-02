@@ -17,9 +17,9 @@
 package com.epam.digital.data.platform.datafactory.settings.config;
 
 import com.epam.digital.data.platform.datafactory.feign.decoder.DataFactoryErrorDecoder;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import feign.codec.ErrorDecoder;
 import org.springframework.context.annotation.Bean;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * The class represents a configuration for feign clients that is used for response decoding.
@@ -27,7 +27,8 @@ import org.springframework.context.annotation.Bean;
 public class UserSettingsFeignDecoderConfiguration {
 
   @Bean
-  public DataFactoryErrorDecoder dataFactoryErrorDecoder(ObjectMapper objectMapper) {
-    return new DataFactoryErrorDecoder(objectMapper, new ErrorDecoder.Default());
+  public DataFactoryErrorDecoder dataFactoryErrorDecoder(JsonMapper jsonMapper) {
+    return new DataFactoryErrorDecoder(jsonMapper, new ErrorDecoder.Default());
   }
+
 }

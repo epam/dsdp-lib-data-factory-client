@@ -24,6 +24,8 @@ import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.client.MappingBuilder;
 import com.github.tomakehurst.wiremock.client.WireMock;
 import com.github.tomakehurst.wiremock.matching.UrlPattern;
+import com.github.tomakehurst.wiremock.stubbing.ServeEvent;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -37,7 +39,6 @@ import java.util.function.Function;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
-import static com.github.tomakehurst.wiremock.client.WireMock.stubFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import static org.springframework.http.HttpMethod.GET;
 import static org.springframework.http.HttpMethod.PUT;
@@ -53,7 +54,11 @@ public abstract class BaseIT {
 
   @Autowired
   @Qualifier("userSettingsFeignClientWireMock")
-  private WireMockServer userSettingsFeignClientWireMock;
+  public WireMockServer userSettingsFeignClientWireMock;
+
+  protected List<ServeEvent> getServedRequests() {
+    return userSettingsFeignClientWireMock.getAllServeEvents();
+  }
 
   protected void mockUserSettingsFeignClient(StubRequest stubRequest) {
     mockRequest(userSettingsFeignClientWireMock, stubRequest);
@@ -65,8 +70,7 @@ public abstract class BaseIT {
     stubRequest.getQueryParams()
         .forEach((param, value) -> mappingBuilder.withQueryParam(param, equalTo(value)));
     stubRequest.getRequestHeaders().forEach(
-        (header, values) -> values
-            .forEach(value -> mappingBuilder.withHeader(header, equalTo(value))));
+        (header, value) -> mappingBuilder.withHeader(header, equalTo(value)));
     if (Objects.nonNull(stubRequest.getRequestBody())) {
       mappingBuilder.withRequestBody(stubRequest.getRequestBody());
     }
@@ -78,7 +82,7 @@ public abstract class BaseIT {
       response.withBody(stubRequest.getResponseBody());
     }
 
-    mockServer.addStubMapping(stubFor(mappingBuilder.willReturn(response)));
+    mockServer.stubFor(mappingBuilder.willReturn(response));
   }
 
   private Function<UrlPattern, MappingBuilder> getMappingBuilderMethod(HttpMethod method) {

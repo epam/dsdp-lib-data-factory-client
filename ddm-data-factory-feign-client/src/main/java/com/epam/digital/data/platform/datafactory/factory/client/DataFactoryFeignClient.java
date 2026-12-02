@@ -20,7 +20,6 @@ import com.epam.digital.data.platform.datafactory.feign.config.DataFactoryFeignD
 import com.epam.digital.data.platform.datafactory.feign.model.response.ConnectorResponse;
 import java.util.Map;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -48,7 +47,7 @@ public interface DataFactoryFeignClient {
    */
   @GetMapping(path = "/{resource}/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
   ConnectorResponse performGet(@PathVariable("resource") String resource,
-      @PathVariable("id") String id, @RequestHeader HttpHeaders headers);
+      @PathVariable("id") String id, @RequestHeader Map<String, String> headers);
 
   /**
    * Perform POST operation for creating data factory entity
@@ -60,7 +59,7 @@ public interface DataFactoryFeignClient {
    */
   @PostMapping(path = "/{resource}", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
   ConnectorResponse performPost(@PathVariable("resource") String resource,
-      @RequestBody String body, @RequestHeader HttpHeaders headers);
+      @RequestBody String body, @RequestHeader Map<String, String> headers);
 
   /**
    * Perform PUT operation for creating nested data factory entity
@@ -72,7 +71,7 @@ public interface DataFactoryFeignClient {
    */
   @PutMapping(path = "/nested/{resource}", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
   ConnectorResponse performPutNested(@PathVariable("resource") String resource,
-                                     @RequestBody String body, @RequestHeader HttpHeaders headers);
+                                     @RequestBody String body, @RequestHeader Map<String, String> headers);
 
   /**
    * Perform PUT operation for updating data factory entity by id
@@ -86,7 +85,7 @@ public interface DataFactoryFeignClient {
    */
   @PutMapping(path = "/{resource}/{id}", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
   ConnectorResponse performPut(@PathVariable("resource") String resource,
-      @PathVariable("id") String id, @RequestBody String body, @RequestHeader HttpHeaders headers);
+      @PathVariable("id") String id, @RequestBody String body, @RequestHeader Map<String, String> headers);
 
   /**
    * Perform PATCH operation for updating data factory entity by id
@@ -100,7 +99,7 @@ public interface DataFactoryFeignClient {
    */
   @PatchMapping(path = "/partial/{resource}/{id}", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
   ConnectorResponse performPatch(@PathVariable("resource") String resource,
-      @PathVariable("id") String id, @RequestBody String body, @RequestHeader HttpHeaders headers);
+      @PathVariable("id") String id, @RequestBody String body, @RequestHeader Map<String, String> headers);
 
   /**
    * Perform DELETE operation for deleting data factory entity by id
@@ -113,7 +112,7 @@ public interface DataFactoryFeignClient {
    */
   @DeleteMapping(path = "/{resource}/{id}", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
   ConnectorResponse performDelete(@PathVariable("resource") String resource,
-      @PathVariable("id") String id, @RequestHeader HttpHeaders headers);
+      @PathVariable("id") String id, @RequestHeader Map<String, String> headers);
 
   /**
    * Perform POST operation for searching data factory entities by query params
@@ -126,7 +125,7 @@ public interface DataFactoryFeignClient {
    */
   @PostMapping(path = "/search/{resource}", produces = MediaType.APPLICATION_JSON_VALUE)
   ConnectorResponse performSearch(@PathVariable("resource") String resource,
-      @RequestBody Map<String, Object> params, @RequestHeader HttpHeaders headers);
+      @RequestBody Map<String, Object> params, @RequestHeader Map<String, String> headers);
 
   /**
    * Perform POST operation for creating list of data factory entities using one of predefined upload types
@@ -140,5 +139,5 @@ public interface DataFactoryFeignClient {
   @PostMapping(path = "/{resource}/{upload-type}", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
   ConnectorResponse performPostBatch(@PathVariable("resource") String resource,
       @PathVariable("upload-type") String uploadType,
-      @RequestBody String body, @RequestHeader HttpHeaders headers);
+      @RequestBody String body, @RequestHeader Map<String, String> headers);
 }

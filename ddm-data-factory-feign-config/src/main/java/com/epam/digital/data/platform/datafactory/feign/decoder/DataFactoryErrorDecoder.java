@@ -26,7 +26,8 @@ import com.epam.digital.data.platform.starter.errorhandling.exception.ForbiddenO
 import com.epam.digital.data.platform.starter.errorhandling.exception.SystemException;
 import com.epam.digital.data.platform.starter.errorhandling.exception.UnauthorizedException;
 import com.epam.digital.data.platform.starter.errorhandling.exception.ValidationException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.json.JsonMapper;
 import feign.Response;
 import feign.codec.ErrorDecoder;
 import java.io.IOException;
@@ -44,7 +45,7 @@ import org.springframework.http.HttpStatus;
 @RequiredArgsConstructor
 public class DataFactoryErrorDecoder implements ErrorDecoder {
 
-  private final ObjectMapper objectMapper;
+  private final JsonMapper jsonMapper;
   private final ErrorDecoder errorDecoderChain;
 
   @Override
@@ -79,7 +80,7 @@ public class DataFactoryErrorDecoder implements ErrorDecoder {
 
   @SneakyThrows
   private ForbiddenOperationException forbiddenException(Response response) {
-    var systemErrorDto = objectMapper
+    var systemErrorDto = jsonMapper
         .readValue(response.body().asInputStream(), SystemErrorDto.class);
 
     var dataFactoryError = DataFactoryError.fromNameOrDefaultRuntimeError(systemErrorDto.getCode());
@@ -90,7 +91,7 @@ public class DataFactoryErrorDecoder implements ErrorDecoder {
 
   @SneakyThrows
   private ConstraintViolationException constraintViolationException(Response response) {
-    var systemErrorDto = objectMapper
+    var systemErrorDto = jsonMapper
         .readValue(response.body().asInputStream(), SystemErrorDto.class);
 
     var dataFactoryError = DataFactoryError.fromNameOrDefaultRuntimeError(systemErrorDto.getCode());
@@ -111,7 +112,7 @@ public class DataFactoryErrorDecoder implements ErrorDecoder {
 
   @SneakyThrows
   private ValidationException validationException(Response response) {
-    var validationErrorDto = objectMapper
+    var validationErrorDto = jsonMapper
         .readValue(response.body().asInputStream(), ValidationErrorDto.class);
 
     if (Objects.nonNull(validationErrorDto.getDetails())) {
@@ -135,11 +136,11 @@ public class DataFactoryErrorDecoder implements ErrorDecoder {
   private SystemErrorDto convertResponseToSystemErrorDto(Response response) throws IOException {
     var bodyBytes = response.body().asInputStream().readAllBytes();
     try {
-      SystemErrorDto systemErrorDto = objectMapper.readValue(bodyBytes, SystemErrorDto.class);
+      SystemErrorDto systemErrorDto = jsonMapper.readValue(bodyBytes, SystemErrorDto.class);
       var dataFactoryError = DataFactoryError.fromNameOrDefaultRuntimeError(systemErrorDto.getCode());
       systemErrorDto.setMessageKey(dataFactoryError.getMessageKey());
       return systemErrorDto;
-    } catch (IOException ex) {
+    } catch (JacksonException ex) {
       return convertResponseWithStringBody(bodyBytes, HttpStatus.resolve(response.status()).name());
     }
   }

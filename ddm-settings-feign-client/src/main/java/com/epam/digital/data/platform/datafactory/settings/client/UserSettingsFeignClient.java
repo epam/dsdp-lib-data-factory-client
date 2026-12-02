@@ -21,7 +21,6 @@ import com.epam.digital.data.platform.settings.model.dto.SettingsDeactivateChann
 import com.epam.digital.data.platform.settings.model.dto.SettingsEmailInputDto;
 import com.epam.digital.data.platform.settings.model.dto.SettingsReadDto;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,6 +28,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 
+import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -47,7 +47,7 @@ public interface UserSettingsFeignClient {
    * @see SettingsReadDto
    */
   @GetMapping(value = "/me", produces = MediaType.APPLICATION_JSON_VALUE)
-  SettingsReadDto performGet(@RequestHeader HttpHeaders headers);
+  SettingsReadDto performGet(@RequestHeader Map<String, String> headers);
 
   /**
    * Perform GET operation for getting user settings by user id
@@ -59,7 +59,7 @@ public interface UserSettingsFeignClient {
    */
   @GetMapping(path = "/{userId}", produces = MediaType.APPLICATION_JSON_VALUE)
   SettingsReadDto performGetByUserId(
-      @PathVariable("userId") UUID userId, @RequestHeader HttpHeaders headers);
+      @PathVariable("userId") UUID userId, @RequestHeader Map<String, String> headers);
 
   /**
    * Perform POST operation for activating email channel for user
@@ -70,7 +70,8 @@ public interface UserSettingsFeignClient {
    */
   @PostMapping("/me/channels/email/activate")
   void activateEmailChannel(
-      @RequestBody SettingsEmailInputDto input, @RequestHeader HttpHeaders headers);
+      @RequestBody SettingsEmailInputDto input, @RequestHeader Map<String, String> headers);
+
 
   /**
    * Perform POST operation for activating diia channel for user
@@ -78,7 +79,7 @@ public interface UserSettingsFeignClient {
    * @param headers http headers
    */
   @PostMapping("/me/channels/diia/activate")
-  void activateDiiaChannel(@RequestHeader HttpHeaders headers);
+  void activateDiiaChannel(@RequestHeader Map<String, String> headers);
 
   /**
    * Perform POST operation for deactivating channel for user
@@ -92,5 +93,5 @@ public interface UserSettingsFeignClient {
   void deactivateChannel(
       @PathVariable("channel") String channel,
       @RequestBody SettingsDeactivateChannelInputDto input,
-      @RequestHeader HttpHeaders headers);
+      @RequestHeader Map<String, String> headers);
 }

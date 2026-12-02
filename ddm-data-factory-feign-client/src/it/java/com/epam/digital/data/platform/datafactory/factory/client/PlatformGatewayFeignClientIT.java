@@ -21,11 +21,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.epam.digital.data.platform.datafactory.factory.builder.StubRequest;
 import com.epam.digital.data.platform.datafactory.feign.model.request.StartBpRequest;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 
 class PlatformGatewayFeignClientIT extends BaseIT {
@@ -39,9 +39,9 @@ class PlatformGatewayFeignClientIT extends BaseIT {
     var resource = "testResource";
     var id = "testId";
     var expectedBody = "{\"testGet\": \"dataToRead\"}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockPlatformGatewayFeignClient(StubRequest.builder()
         .path(String.format("/data-factory/%s/%s/%s", targetRegistry, resource, id))
@@ -63,9 +63,9 @@ class PlatformGatewayFeignClientIT extends BaseIT {
     var targetRegistry = "testTargetRegistry";
     var resource = "testResource";
     var expectedBody = "[{\"testGet\": \"dataToSearch\"}]";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
     Map<String, Object> queryParams = Map.of("id", "testId", "name", "testName");
 
     mockPlatformGatewayFeignClient(StubRequest.builder()
@@ -90,9 +90,9 @@ class PlatformGatewayFeignClientIT extends BaseIT {
   void shouldStartBp() {
     var targetRegistry = "testTargetRegistry";
     var expectedBody = "{\"resultVariables\":{\"variable\":\"variableValue\"}}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
     var requestBody = StartBpRequest.builder()
         .businessProcessDefinitionKey("processDefinition")
         .startVariables(Map.of("startVar", "startValue"))

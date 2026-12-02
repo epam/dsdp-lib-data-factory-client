@@ -21,7 +21,6 @@ import com.epam.digital.data.platform.datafactory.feign.model.request.StartBpReq
 import com.epam.digital.data.platform.datafactory.feign.model.response.ConnectorResponse;
 import java.util.Map;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -51,7 +50,7 @@ public interface PlatformGatewayFeignClient {
       produces = MediaType.APPLICATION_JSON_VALUE)
   ConnectorResponse performGet(@PathVariable("registryTarget") String registryTarget,
       @PathVariable("resource") String resource, @PathVariable("id") String id,
-      @RequestHeader HttpHeaders headers);
+      @RequestHeader Map<String, String> headers);
 
   /**
    * Perform POST operation for searching data factory entities by query params in different
@@ -69,7 +68,7 @@ public interface PlatformGatewayFeignClient {
       produces = MediaType.APPLICATION_JSON_VALUE)
   ConnectorResponse performSearch(@PathVariable("registryTarget") String registryTarget,
       @PathVariable("resource") String resource, @RequestBody Map<String, Object> params,
-      @RequestHeader HttpHeaders headers);
+      @RequestHeader Map<String, String> headers);
 
   /**
    * Perform POST operation for start business-process in different registry
@@ -84,5 +83,5 @@ public interface PlatformGatewayFeignClient {
   @PostMapping(path = "/bp-gateway/{registryTarget}/api/start-bp",
       produces = MediaType.APPLICATION_JSON_VALUE)
   ConnectorResponse startBp(@PathVariable("registryTarget") String registryTarget,
-      @RequestBody StartBpRequest startBpRequest, @RequestHeader HttpHeaders headers);
+      @RequestBody StartBpRequest startBpRequest, @RequestHeader Map<String, String> headers);
 }

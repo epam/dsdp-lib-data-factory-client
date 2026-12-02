@@ -30,5 +30,10 @@
       <groupId>com.epam.digital.data.platform</groupId>
       <artifactId>user-settings-model</artifactId>
     </dependency>
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <scope>provided</scope>
+    </dependency>
   </dependencies>
 </project>

@@ -21,16 +21,15 @@ import com.epam.digital.data.platform.datafactory.settings.it.builder.StubReques
 import com.epam.digital.data.platform.settings.model.dto.Channel;
 import com.epam.digital.data.platform.settings.model.dto.SettingsDeactivateChannelInputDto;
 import com.epam.digital.data.platform.settings.model.dto.SettingsEmailInputDto;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.tomakehurst.wiremock.matching.EqualToJsonPattern;
+import com.github.tomakehurst.wiremock.stubbing.ServeEvent;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -45,9 +44,9 @@ class UserSettingsFeignClientIT extends BaseIT {
   void shouldPerformGetFromToken() {
     var responseBody =
         "{\"settingsId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"channels\":[{\"channel\":\"diia\",\"activated\":false}]}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockUserSettingsFeignClient(StubRequest.builder()
         .path("/api/settings/me")
@@ -72,9 +71,9 @@ class UserSettingsFeignClientIT extends BaseIT {
     var keycloakId = UUID.randomUUID().toString();
     var responseBody =
         "{\"settingsId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\"channels\":[{\"channel\":\"diia\",\"activated\":false}]}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockUserSettingsFeignClient(StubRequest.builder()
             .path(String.format("/api/settings/%s", keycloakId))
@@ -100,9 +99,9 @@ class UserSettingsFeignClientIT extends BaseIT {
     var requestBody = new SettingsEmailInputDto();
     requestBody.setAddress("email@email.com");
     var requestBodyJson = "{\"address\":\"email@email.com\"}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockUserSettingsFeignClient(StubRequest.builder()
             .path("/api/settings/me/channels/email/activate")
@@ -117,9 +116,9 @@ class UserSettingsFeignClientIT extends BaseIT {
 
   @Test
   void shouldMatchRequestPerformActivateDiia() {
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockUserSettingsFeignClient(StubRequest.builder()
             .path("/api/settings/me/channels/diia/activate")
@@ -127,6 +126,15 @@ class UserSettingsFeignClientIT extends BaseIT {
             .requestHeaders(headers)
             .status(200)
             .build());
+
+    userSettingsFeignClient.activateDiiaChannel(headers);
+
+    List<ServeEvent> events = userSettingsFeignClientWireMock.getAllServeEvents();
+
+    System.out.println("Total events: " + events.size());
+
+    events.get(0).getRequest().getHeaders().all()
+        .forEach(h -> System.out.println("HEADER: [" + h.key() + "] = " + h.values()));
 
     assertDoesNotThrow(() -> userSettingsFeignClient.activateDiiaChannel(headers));
   }
@@ -137,9 +145,9 @@ class UserSettingsFeignClientIT extends BaseIT {
     requestBody.setAddress("address@email.com");
     requestBody.setDeactivationReason("User deactivated");
     var requestBodyJson = "{\"address\":\"address@email.com\",\"deactivationReason\":\"User deactivated\"}";
-    var headers = new HttpHeaders();
-    headers.add("Content-Type", "application/json");
-    headers.add("X-Access-Token", "token");
+    Map<String, String> headers = new HashMap<>();
+    headers.put("Content-Type", "application/json");
+    headers.put("X-Access-Token", "token");
 
     mockUserSettingsFeignClient(StubRequest.builder()
             .path("/api/settings/me/channels/email/deactivate")

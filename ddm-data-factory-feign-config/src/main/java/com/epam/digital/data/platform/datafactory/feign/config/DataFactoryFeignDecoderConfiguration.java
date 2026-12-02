@@ -18,9 +18,8 @@ package com.epam.digital.data.platform.datafactory.feign.config;
 
 import com.epam.digital.data.platform.datafactory.feign.decoder.DataFactoryErrorDecoder;
 import com.epam.digital.data.platform.datafactory.feign.decoder.DataFactoryResponseDecoder;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import feign.codec.ErrorDecoder;
-import feign.okhttp.OkHttpClient;
 import org.springframework.context.annotation.Bean;
 
 /**
@@ -29,17 +28,12 @@ import org.springframework.context.annotation.Bean;
 public class DataFactoryFeignDecoderConfiguration {
 
   @Bean
-  public DataFactoryErrorDecoder dataFactoryErrorDecoder(ObjectMapper objectMapper) {
-    return new DataFactoryErrorDecoder(objectMapper, new ErrorDecoder.Default());
+  public DataFactoryErrorDecoder dataFactoryErrorDecoder(JsonMapper jsonMapper) {
+    return new DataFactoryErrorDecoder(jsonMapper, new ErrorDecoder.Default());
   }
 
   @Bean
   public DataFactoryResponseDecoder dataFactoryResponseDecoder() {
     return new DataFactoryResponseDecoder();
-  }
-
-  @Bean
-  public OkHttpClient client() {
-    return new OkHttpClient();
   }
 }
